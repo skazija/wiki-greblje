@@ -1,0 +1,115 @@
+{% extends "graves/guides/base.html" %}
+
+{% block title %}Centar za uputstva{% endblock %}
+
+{% block guide_content %}
+<div class="guide-page">
+    <header class="wg-page-header guide-page__header">
+        <div class="wg-page-heading">
+            <span class="wg-page-kicker">Podrška za unos podataka</span>
+            <h1>Centar za uputstva</h1>
+            <p>
+                Uputstva prate stvarni tok rada na stranici. Počnite osnovnim
+                vodičima, a stručne cjeline koristite samo kada imate
+                odgovarajuću ulogu i dovoljno podataka za pouzdanu procjenu.
+            </p>
+        </div>
+    </header>
+
+    <section aria-labelledby="general-guides-title">
+        <div class="guide-section-heading">
+            <div>
+                <span class="guide-section-heading__eyebrow">Za sve registrovane korisnike</span>
+                <h2 id="general-guides-title">Osnovna uputstva</h2>
+            </div>
+        </div>
+
+        <div class="guide-grid">
+            <article class="guide-card">
+                <div class="guide-card__icon" aria-hidden="true">
+                    <i class="bi bi-clipboard2-check"></i>
+                </div>
+                <div class="guide-card__content">
+                    <span class="guide-card__meta">Korak po korak</span>
+                    <h3>Unos groba u bazu</h3>
+                    <p>
+                        Priprema podataka, izbor groblja, fotografije, lokacija,
+                        osoba, natpis, stanje i slanje zapisa na pregled.
+                    </p>
+                </div>
+                <a class="btn wg-card-action" href="{% url 'graves:grave_entry_guide' %}">
+                    Otvori uputstvo
+                </a>
+            </article>
+
+            <article class="guide-card">
+                <div class="guide-card__icon" aria-hidden="true">
+                    <i class="bi bi-camera"></i>
+                </div>
+                <div class="guide-card__content">
+                    <span class="guide-card__meta">Rad na terenu</span>
+                    <h3>Fotografisanje spomenika i natpisa</h3>
+                    <p>
+                        Obavezni kadrovi, bočno osvjetljenje, zaštita spomenika
+                        i čuvanje originalnih fotografija.
+                    </p>
+                </div>
+                <a class="btn wg-card-action" href="{% url 'graves:photography_guide' %}">
+                    Otvori uputstvo
+                </a>
+            </article>
+        </div>
+    </section>
+
+    {% if is_editor or is_expert %}
+        <section class="guide-role-section" aria-labelledby="role-guides-title">
+            <div class="guide-section-heading">
+                <div>
+                    <span class="guide-section-heading__eyebrow">Prema dodijeljenoj ulozi</span>
+                    <h2 id="role-guides-title">Uputstva prema ulozi</h2>
+                </div>
+            </div>
+
+            <div class="guide-grid">
+                {% if is_editor %}
+                    <article class="guide-card guide-card--role">
+                        <div class="guide-card__icon" aria-hidden="true">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <div class="guide-card__content">
+                            <span class="guide-card__meta">Za urednike</span>
+                            <h3>Urednička provjera zapisa</h3>
+                            <p>
+                                Provjera izvora, fotografija, lokacije, osobe,
+                                natpisa, stanja i statusa prije objave.
+                            </p>
+                        </div>
+                        <a class="btn wg-card-action" href="{% url 'graves:editor_guide' %}">
+                            Otvori uputstvo
+                        </a>
+                    </article>
+                {% endif %}
+
+                {% if is_expert %}
+                    <article class="guide-card guide-card--role">
+                        <div class="guide-card__icon" aria-hidden="true">
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                        <div class="guide-card__content">
+                            <span class="guide-card__meta">Za stručnjake</span>
+                            <h3>Stručna klasifikacija spomenika</h3>
+                            <p>
+                                Makro-tip, tradicija, tip spomenika, motivi,
+                                degradacija i bilježenje stepena sigurnosti.
+                            </p>
+                        </div>
+                        <a class="btn wg-card-action" href="{% url 'graves:expert_classification_guide' %}">
+                            Otvori uputstvo
+                        </a>
+                    </article>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

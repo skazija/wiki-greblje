@@ -20,6 +20,29 @@
 9. `sudo systemctl restart wiki-greblje.service`; `sudo systemctl status wiki-greblje.service --no-pager -l`; po potrebi pregledati logove.
 10. Provjeriti HTTP odgovore, javne stranice, prijavu, prava urednika i tok predlaganja/odobravanja. Zabilježiti rezultat.
 
+## Obavijest administratoru o registraciji
+
+Nakon uspješne registracije aplikacija šalje e-poruku adresi postavljenoj kroz `ADMIN_NOTIFICATION_EMAIL`. Poruka sadrži korisničko ime i direktan link na korisnika u Django administraciji. Ne sadrži lozinku. Nedostupan mail server ne smije prekinuti registraciju korisnika; greška se zapisuje u aplikacijski log.
+
+Produkcijski `.env` treba sadržavati postavke koje odgovaraju odabranom SMTP servisu:
+
+```text
+ADMIN_NOTIFICATION_EMAIL=adresa-administratora
+DEFAULT_FROM_EMAIL=adresa-posiljaoca
+SERVER_EMAIL=adresa-posiljaoca
+EMAIL_HOST=smtp-server
+EMAIL_PORT=587
+EMAIL_HOST_USER=smtp-korisnik
+EMAIL_HOST_PASSWORD=smtp-lozinka
+EMAIL_USE_TLS=True
+EMAIL_USE_SSL=False
+EMAIL_TIMEOUT=10
+```
+
+Po potrebi se može postaviti i `EMAIL_BACKEND`; zadana vrijednost koristi Django SMTP backend. SMTP lozinka i stvarne adrese ne smiju se unositi u Git, izvještaje ili razgovor. Nakon deploymenta treba napraviti kontrolisanu probnu registraciju i potvrditi prijem poruke, sadržaj linka i uredan zapis u logu ako slanje ne uspije.
+
+Za odabrani Google SMTP koriste se `smtp.gmail.com`, port `587`, `EMAIL_USE_TLS=True` i `EMAIL_USE_SSL=False`. `EMAIL_HOST_USER`, `DEFAULT_FROM_EMAIL`, `SERVER_EMAIL` i administratorska adresa postavljaju se na odabrani Gmail račun. `EMAIL_HOST_PASSWORD` mora biti zaseban Google App Password, ne obična lozinka računa. Google račun mora imati uključenu potvrdu u dva koraka da bi se App Password mogao kreirati. Preporučeni `EMAIL_TIMEOUT=10` ograničava čekanje registracijskog zahtjeva ako SMTP nije dostupan.
+
 ## Važna iskustva iz oktobra 2026.
 - `pg_dump` za cijelu bazu pod korisnikom `wiki_user` prijavio je `permission denied for schema tiger`; nastao je **nepotpun dump** koji se ne smije tretirati kao backup.
 - Ponovljeni `pg_dump -Fc -n public` uspješno je kreirao arhivu i `pg_restore -l` prikazao aplikacijske tabele. **Ograničenje:** to je backup sheme `public`, ne kompletne baze niti provjeren test povrata. Prije ozbiljnih promjena poželjno je osigurati i provjeriti cjelovit postupak oporavka.

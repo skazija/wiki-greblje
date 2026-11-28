@@ -1,6 +1,6 @@
 # TODO — Wiki Greblje
 
-Ažurirano: 23.10.2026.
+Ažurirano: 15.11.2026.
 
 ## Završeno (potvrđeno)
 - [x] Sprint 1: responsive početna i osnovni vizuelni sistem.
@@ -13,6 +13,8 @@ Ažurirano: 23.10.2026.
 - [x] Commit `2f94d59` na GitHubu i kod/migracije na DELL-u.
 - [x] Napredna javna pretraga: tokeni, godine, normalizacija dijakritike, rangiranje, rezultati groblja i kombinovani filteri.
 - [x] Odvojena lokalna PostgreSQL/PostGIS testna baza i 31 prolazni regresijski test.
+- [x] Lokalna obavijest administratoru o novoj registraciji, uz četiri regresijska testa i ukupno 36 prolaznih testova.
+- [x] Zaštićeni Centar za uputstva s općim, uredničkim i stručnim pristupom prema grupama korisnika.
 
 ## Provjeriti sljedeće
 - [ ] Produkcijski test cijelog toka: prijedlog groblja → fotografija → odobravanje → prijedlog mezara.
@@ -21,6 +23,9 @@ Ažurirano: 23.10.2026.
 - [ ] Provjeriti politiku pristupa direktnim URL-ovima fotografija na čekanju.
 - [ ] Testirati povrat PostgreSQL/PostGIS backupa u izdvojenu bazu.
 - [ ] Nastaviti rad na OCR preciznosti i pregledati WGDS komponente koje su još u razvoju.
+- [x] Kreirati Google App Password, unijeti ga direktno u desktop `.env` i potvrditi stvarni prijem kontrolne Django SMTP poruke.
+- [ ] Unijeti Gmail SMTP postavke i App Password direktno u produkcijski `.env`, zatim kontrolisanom probnom registracijom potvrditi stvarni prijem administratorske obavijesti.
+- [ ] Dopuniti vodiče originalnim fotografijama i snimcima ekrana prema [planu fotografija](PLAN_FOTOGRAFIJA_ZA_UPUTSTVA.md).
 
 ## Backlog (nije potvrđeno kao implementirano)
 - [ ] QR kodovi.

@@ -1,0 +1,240 @@
+.guide-page,
+.guide-article {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.guide-page__header {
+    padding: 0.5rem 0 0.75rem;
+}
+
+.guide-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.guide-section-heading__eyebrow,
+.guide-card__meta {
+    color: var(--wg-green-700);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.guide-section-heading h2 {
+    margin: 0.2rem 0 0;
+    color: var(--wg-green-950);
+    font-size: 1.45rem;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.guide-role-section {
+    margin-top: 2.5rem;
+}
+
+.guide-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 1rem 1.15rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid rgba(31, 75, 57, 0.12);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(31, 75, 57, 0.08);
+}
+
+.guide-card--role {
+    background: #fbfdfc;
+}
+
+.guide-card__icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    color: var(--wg-green-700);
+    font-size: 1.3rem;
+    background: rgba(59, 114, 88, 0.1);
+    border-radius: 12px;
+}
+
+.guide-card__content h3 {
+    margin: 0.25rem 0 0.55rem;
+    color: var(--wg-green-950);
+    font-size: 1.2rem;
+}
+
+.guide-card__content p {
+    margin: 0;
+    color: var(--wg-muted);
+    line-height: 1.65;
+}
+
+.guide-card .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.guide-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+    color: var(--wg-muted);
+    font-size: 0.9rem;
+}
+
+.guide-breadcrumb a {
+    color: var(--wg-green-700);
+    text-decoration: none;
+}
+
+.guide-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.guide-article__header {
+    max-width: 820px;
+    margin-bottom: 2rem;
+}
+
+.guide-article__header h1 {
+    margin: 0;
+    color: var(--wg-green-950);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.12;
+}
+
+.guide-article__header p {
+    margin: 0.85rem 0 0;
+    color: var(--wg-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.guide-article__layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.guide-toc {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.15rem;
+    background: #f7faf8;
+    border: 1px solid rgba(31, 75, 57, 0.12);
+    border-radius: 14px;
+}
+
+.guide-toc strong {
+    margin-bottom: 0.25rem;
+    color: var(--wg-green-950);
+}
+
+.guide-toc a {
+    color: var(--wg-green-700);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.guide-toc a:hover {
+    text-decoration: underline;
+}
+
+.guide-article__content {
+    min-width: 0;
+}
+
+.guide-article__content--single {
+    max-width: 820px;
+}
+
+.guide-article__content section {
+    scroll-margin-top: 1rem;
+    margin-bottom: 2.25rem;
+}
+
+.guide-article__content h2 {
+    margin: 0 0 0.8rem;
+    color: var(--wg-green-950);
+    font-size: 1.45rem;
+}
+
+.guide-article__content p,
+.guide-article__content li,
+.guide-definitions dd {
+    color: #49544e;
+    line-height: 1.75;
+}
+
+.guide-checklist,
+.guide-steps {
+    padding-left: 1.35rem;
+}
+
+.guide-checklist li,
+.guide-steps li {
+    margin-bottom: 0.55rem;
+    padding-left: 0.25rem;
+}
+
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.guide-definitions {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.35fr) minmax(0, 1fr);
+    gap: 0.65rem 1.25rem;
+    margin: 0;
+}
+
+.guide-definitions dt {
+    color: var(--wg-green-950);
+    font-weight: 700;
+}
+
+.guide-definitions dd {
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .guide-grid,
+    .guide-article__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-toc {
+        position: static;
+    }
+
+    .guide-card {
+        padding: 1.25rem;
+    }
+
+    .guide-definitions {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .guide-definitions dd {
+        margin-bottom: 0.75rem;
+    }
+}

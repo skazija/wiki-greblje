@@ -1,0 +1,76 @@
+{% extends "graves/guides/base.html" %}
+
+{% block title %}Fotografisanje spomenika i natpisa{% endblock %}
+
+{% block guide_content %}
+<article class="guide-article">
+    <nav class="guide-breadcrumb" aria-label="Putanja">
+        <a href="{% url 'graves:guide_center' %}">Centar za uputstva</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span>Fotografisanje</span>
+    </nav>
+
+    <header class="guide-article__header">
+        <span class="wg-page-kicker">Rad na terenu</span>
+        <h1>Fotografisanje spomenika i natpisa</h1>
+        <p>
+            Fotografije trebaju pokazati mjesto, cijeli spomenik, natpis i
+            stanje kamena. Originalne snimke čuvajte neobrađene, a dodatnu
+            obradu radite na kopijama.
+        </p>
+    </header>
+
+    <div class="guide-article__content guide-article__content--single">
+        <section>
+            <h2>Zaštita spomenika</h2>
+            <ul class="guide-checklist">
+                <li>Ne čistite kamen hemikalijama, vodom, četkom ili struganjem.</li>
+                <li>Ne koristite kredu, brašno, boju ili druga sredstva za isticanje slova.</li>
+                <li>Ne pomjerajte nestabilan spomenik i ne naslanjajte opremu na njega.</li>
+                <li>Poštujte prostor groblja i upute osobe ili zajednice koja njime upravlja.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Obavezni kadrovi</h2>
+            <ol class="guide-steps">
+                <li><strong>Okruženje</strong> — kadar koji pokazuje položaj groba u groblju.</li>
+                <li><strong>Cijeli spomenik</strong> — uspravan frontalni kadar bez odsječenih dijelova.</li>
+                <li><strong>Natpis</strong> — fotografija ravno prema površini, dovoljno blizu za čitanje.</li>
+                <li><strong>Bočno svjetlo</strong> — isti natpis osvijetljen slijeva, zdesna i odozgo.</li>
+                <li><strong>Detalji</strong> — oštećenja, ornamenti i konstruktivni spojevi.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Koso osvjetljenje natpisa</h2>
+            <p>
+                Kod plitkih ili izblijedjelih slova postavite izvor svjetla
+                pod malim uglom prema površini kamena. Bočno svjetlo stvara
+                sjene u urezima. Napravite više fotografija jer različiti
+                smjerovi otkrivaju različite poteze slova.
+            </p>
+            <p>
+                Izbjegavajte direktni blic s aparata kada briše reljef.
+                Stabilizujte aparat, provjerite oštrinu i napravite kadar bez
+                blica kao referencu boje i stvarnog izgleda kamena.
+            </p>
+        </section>
+
+        <section>
+            <h2>Datoteke i obrada</h2>
+            <p>
+                Original čuvajte odvojeno. Na kopiji možete prilagoditi
+                kontrast, jasnoću, teksturu ili crno-bijeli prikaz, ali obrada
+                ne smije dodavati znakove kojih nema na izvornom snimku.
+            </p>
+            <p>
+                Koristite dosljedne nazive, na primjer
+                <code>groblje_grob01_cijeli.jpg</code>,
+                <code>groblje_grob01_natpis_lijevo.jpg</code> i
+                <code>groblje_grob01_detalj01.jpg</code>.
+            </p>
+        </section>
+    </div>
+</article>
+{% endblock %}

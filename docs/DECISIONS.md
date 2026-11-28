@@ -65,3 +65,12 @@ Datum potvrde: oktobar 2026.
 Status: Primijenjeno.
 
 Odluka: Lokalni produkcijski `config/settings.py` i `.env` čuvaju se od prepisivanja; prije migracija pravi se svjež backup aktivne PostgreSQL/PostGIS baze. Koristiti provjere, fast-forward Git ažuriranje i provjeru servisa.
+
+## D-012 — Uputstva su zaštićena i prilagođena ulozi korisnika
+
+Datum: 2026-11-15
+Status: Implementirano lokalno.
+
+Odluka: Centar za uputstva dostupan je samo prijavljenim korisnicima. Osnovni vodiči za unos i fotografisanje dostupni su svim registrovanim korisnicima. Urednički vodič zahtijeva članstvo u grupi `Urednici`, a stručna klasifikacija članstvo u grupi `Stručnjaci`. Staff ili superuser status sam po sebi ne daje pristup stručnim sadržajima.
+
+Razlog: Praktična uputstva trebaju biti lako dostupna doprinositeljima, dok klasifikacija i moderacija traže dodijeljenu ulogu. Provjera se vrši u view funkcijama i za direktne URL-ove, ne samo skrivanjem linkova.

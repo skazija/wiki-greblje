@@ -35,6 +35,12 @@ Keep this index current as the project grows.
 - [WGDS component overview](docs/WGDS.md) - the working Heritage Person Panel specification.
 - [WG-PERSON-001 specification](docs/WGDS/WG-PERSON-001.md) - the component specification and its verification status.
 
+### User Guidance Drafts
+
+- [Catalog data entry form](docs/Kataloški obrazac za unos u bazu podataka.docx) - working source for a future registered-user data-entry guide and expert cataloging appendix.
+- [Photographing monuments with inscriptions](docs/Tehnika fotografisanja nišana sa tarihima.docx) - working source for a future field-photography guide.
+- [Guide photography plan](docs/PLAN_FOTOGRAFIJA_ZA_UPUTSTVA.md) - prioritized field photographs, interface screenshots, safety rules, and reuse map for all guide-center content.
+
 ### Visual References
 
 - [Sprint 1 desktop reference](docs/screenshots/Sprint1/s1-d.png)

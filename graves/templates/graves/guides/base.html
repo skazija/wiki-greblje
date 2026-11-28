@@ -1,0 +1,11 @@
+{% extends "graves/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'graves/css/modules/guides.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% block guide_content %}{% endblock %}
+{% endblock %}

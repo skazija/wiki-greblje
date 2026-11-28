@@ -18,6 +18,7 @@ from .models import Cemetery, Grave, Person, Photo, EditSuggestion, PersonEditSu
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
 from django.conf import settings
+from django.core.exceptions import PermissionDenied
 
 from .forms import (
     CemeteryProposalForm,
@@ -46,6 +47,48 @@ from .services.ocr.engine import recognize_inscription
 
 from PIL import Image
 from .models import Photo
+
+
+def _user_is_in_group(user, group_name):
+    return user.groups.filter(name=group_name).exists()
+
+
+@login_required
+def guide_center(request):
+    return render(
+        request,
+        "graves/guides/center.html",
+        {
+            "is_editor": _user_is_in_group(request.user, "Urednici"),
+            "is_expert": _user_is_in_group(request.user, "Stručnjaci"),
+        },
+    )
+
+
+@login_required
+def grave_entry_guide(request):
+    return render(request, "graves/guides/grave_entry.html")
+
+
+@login_required
+def photography_guide(request):
+    return render(request, "graves/guides/photography.html")
+
+
+@login_required
+def editor_guide(request):
+    if not _user_is_in_group(request.user, "Urednici"):
+        raise PermissionDenied
+
+    return render(request, "graves/guides/editor.html")
+
+
+@login_required
+def expert_classification_guide(request):
+    if not _user_is_in_group(request.user, "Stručnjaci"):
+        raise PermissionDenied
+
+    return render(request, "graves/guides/expert_classification.html")
 
 
 def cemetery_list(request):

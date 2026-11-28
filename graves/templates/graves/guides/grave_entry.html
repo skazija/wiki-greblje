@@ -1,0 +1,124 @@
+{% extends "graves/guides/base.html" %}
+
+{% block title %}Uputstvo za unos groba{% endblock %}
+
+{% block guide_content %}
+<article class="guide-article">
+    <nav class="guide-breadcrumb" aria-label="Putanja">
+        <a href="{% url 'graves:guide_center' %}">Centar za uputstva</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span>Unos groba</span>
+    </nav>
+
+    <header class="guide-article__header">
+        <span class="wg-page-kicker">Za sve registrovane korisnike</span>
+        <h1>Uputstvo za unos groba u Wiki Greblje</h1>
+        <p>
+            Za unos su dovoljni osnovni podaci o groblju i grobu koje možete
+            pouzdano dokumentovati. Nepoznate podatke ostavite prazne. Poslani
+            zapis prolazi uredničku provjeru prije javne objave.
+        </p>
+    </header>
+
+    <div class="guide-article__layout">
+        <nav class="guide-toc" aria-label="Sadržaj uputstva">
+            <strong>Sadržaj</strong>
+            <a href="#priprema">Priprema</a>
+            <a href="#groblje">Izbor groblja</a>
+            <a href="#fotografije">Fotografije</a>
+            <a href="#lokacija">Lokacija</a>
+            <a href="#osoba">Podaci o osobi</a>
+            <a href="#natpis">Natpis i stanje</a>
+            <a href="#slanje">Slanje na pregled</a>
+        </nav>
+
+        <div class="guide-article__content">
+            <section id="priprema">
+                <h2>Priprema prije unosa</h2>
+                <p>
+                    Prije otvaranja obrasca pripremite fotografije cijelog
+                    spomenika, natpisa i važnih detalja. Zabilježite naziv
+                    groblja i provjerite da li fotografije pripadaju istom
+                    grobu. Sačuvajte originalne datoteke bez obrade.
+                </p>
+                <ul class="guide-checklist">
+                    <li>Provjerite da ste prijavljeni na svoj korisnički račun.</li>
+                    <li>Odvojite fotografije jednog groba od fotografija susjednih grobova.</li>
+                    <li>Ne nagađajte ime, godinu ili značenje nečitljivog natpisa.</li>
+                </ul>
+            </section>
+
+            <section id="groblje">
+                <h2>Izbor groblja</h2>
+                <p>
+                    Na početku obrasca odaberite groblje ili harem u kojem se
+                    grob nalazi. Lista prikazuje samo odobrena groblja. Ako ga
+                    nema na listi, prvo pošaljite prijedlog novog groblja.
+                </p>
+            </section>
+
+            <section id="fotografije">
+                <h2>Dodavanje fotografija</h2>
+                <p>
+                    Dodajte preglednu fotografiju cijelog groba i odvojene
+                    fotografije natpisa ili detalja. Označite kadar koji
+                    najbolje predstavlja grob kao glavnu fotografiju.
+                </p>
+                <p>
+                    Fotografija natpisa za OCR služi kao pomoć pri čitanju i
+                    ne čuva se automatski kao fotografija groba. Prepoznati
+                    tekst uvijek provjerite prema originalnoj fotografiji.
+                </p>
+            </section>
+
+            <section id="lokacija">
+                <h2>Određivanje lokacije</h2>
+                <p>
+                    Ako fotografija sadrži GPS podatke, obrazac ih može
+                    preuzeti. U suprotnom označite položaj na karti. Marker
+                    postavite na konkretan grob, a ne samo na sredinu groblja.
+                </p>
+            </section>
+
+            <section id="osoba">
+                <h2>Podaci o osobi</h2>
+                <p>
+                    Osoba nije obavezna. Unesite samo podatke koje možete
+                    pročitati s natpisa ili potvrditi iz pouzdanog izvora.
+                    Ako imate samo godinu smrti ili dio imena, unesite poznati
+                    dio, a ostalo ostavite prazno.
+                </p>
+            </section>
+
+            <section id="natpis">
+                <h2>Natpis i stanje spomenika</h2>
+                <p>
+                    Prepišite vidljivi tekst bez dopunjavanja nečitljivih
+                    dijelova. U opisu stanja navedite uočljive činjenice:
+                    položaj, pukotine, nedostajuće dijelove, eroziju,
+                    vegetaciju i druge promjene koje se vide na fotografijama.
+                </p>
+            </section>
+
+            <section id="slanje">
+                <h2>Slanje na pregled</h2>
+                <p>
+                    Prije slanja još jednom provjerite groblje, fotografije i
+                    lokaciju. Nakon slanja zapis može čekati uredničku provjeru.
+                    Svoje zapise i njihov status možete pratiti na stranici
+                    Moji grobovi.
+                </p>
+                <div class="guide-actions">
+                    <a class="btn wg-card-action" href="{% url 'graves:add_grave' %}">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Otvori obrazac za unos
+                    </a>
+                    <a class="btn btn-outline-secondary" href="{% url 'graves:my_graves' %}">
+                        Moji grobovi
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+</article>
+{% endblock %}

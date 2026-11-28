@@ -54,3 +54,20 @@
 - Dodani su filteri za groblje, grad ili selo, raspone rođenja i smrti te osnovnu stručnu klasifikaciju.
 - U odvojenoj lokalnoj PostgreSQL/PostGIS bazi prolazi svih 31 regresijski test; razvojna baza ostaje nepromijenjena.
 - Migracija `0027` osposobljena je za potpuno praznu bazu tako što sigurno kreira potrebni tip sadržaja i uredničke dozvole.
+
+### 15. novembar 2026. — obavijest o novoj registraciji
+
+- Nakon uspješne registracije aplikacija priprema e-poruku za administratora s korisničkim imenom i direktnim linkom na korisnika u Django administraciji.
+- Adresa administratora, pošiljalac i SMTP parametri čitaju se iz okruženja; lozinke se ne zapisuju u Git.
+- Neuspješno slanje e-poruke zapisuje se u aplikacijski log, ali ne prekida registraciju ni prijavu novog korisnika.
+- Odabran je Google SMTP; desktop `.env` je lokalno podešen i potvrđen stvarnim prijemom kontrolne poruke. App Password nije upisan u Git niti razgovor.
+- Dodan je zaštićeni Centar za uputstva s vodičima za unos groba i fotografisanje te odvojenim sadržajem za grupe `Urednici` i `Stručnjaci`.
+- Direktni URL-ovi provjeravaju prijavu i članstvo u grupi; staff ili superuser status ne daje automatski stručni pristup.
+- Lokalno prolazi kompletan paket od 43 testa. Produkcijsko slanje ostaje za potvrdu nakon unosa Google App Passworda i deploymenta.
+
+### 28. novembar 2026. — vizuelna provjera i plan fotografija za uputstva
+
+- Centar za uputstva i sva uputstva dostupna uredniku vizuelno su provjereni na desktop i mobilnoj širini kroz prijavljenu built-in browser sesiju.
+- Potvrđeno je da se opće i uredničke kartice prikazuju prema grupama korisnika te da mobilna navigacija i sadržaj nemaju horizontalni preljev.
+- Neutralizovane su oznake uloga i preciziran je uvod u uputstvo za unos groba.
+- Dodan je prioritetni plan terenskih fotografija i anonimizovanih snimaka interfejsa za sva opća, urednička i stručna uputstva.

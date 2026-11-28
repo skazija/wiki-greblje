@@ -5,6 +5,27 @@ app_name = "graves"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("uputstva/", views.guide_center, name="guide_center"),
+    path(
+        "uputstva/unos-groba/",
+        views.grave_entry_guide,
+        name="grave_entry_guide",
+    ),
+    path(
+        "uputstva/fotografisanje/",
+        views.photography_guide,
+        name="photography_guide",
+    ),
+    path(
+        "uputstva/urednicki-rad/",
+        views.editor_guide,
+        name="editor_guide",
+    ),
+    path(
+        "uputstva/strucna-klasifikacija/",
+        views.expert_classification_guide,
+        name="expert_classification_guide",
+    ),
     path("groblja/", views.cemetery_list, name="cemetery_list"),
     path("groblja/predlozi/", views.propose_cemetery, name="propose_cemetery",),
     path("groblja/prijedlog-poslan/", views.cemetery_proposal_success, name="cemetery_proposal_success",),

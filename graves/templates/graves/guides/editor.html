@@ -1,0 +1,46 @@
+{% extends "graves/guides/base.html" %}
+
+{% block title %}Urednička provjera zapisa{% endblock %}
+
+{% block guide_content %}
+<article class="guide-article">
+    <nav class="guide-breadcrumb" aria-label="Putanja">
+        <a href="{% url 'graves:guide_center' %}">Centar za uputstva</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span>Urednička provjera</span>
+    </nav>
+
+    <header class="guide-article__header">
+        <span class="wg-page-kicker">Za urednike</span>
+        <h1>Urednička provjera zapisa</h1>
+        <p>
+            Urednik provjerava da li je zapis dovoljno dokumentovan za javnu
+            objavu. Ispravke trebaju sačuvati izvorne podatke i jasno odvojiti
+            potvrđene činjenice od procjena.
+        </p>
+    </header>
+
+    <div class="guide-article__content guide-article__content--single">
+        <section>
+            <h2>Redoslijed provjere</h2>
+            <ol class="guide-steps">
+                <li>Potvrdite da grob pripada odabranom i odobrenom groblju.</li>
+                <li>Uporedite lokaciju i sve unesene podatke s fotografijama.</li>
+                <li>Provjerite da li se podaci o osobi stvarno vide ili imaju naveden pouzdan izvor.</li>
+                <li>Odvojeno pregledajte status groba, osobe i svake fotografije.</li>
+                <li>Odobrite, ispravite ili odbijte zapis uz dovoljno jasnu evidenciju odluke.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Granice uredničke procjene</h2>
+            <p>
+                Urednik može popuniti osnovnu klasifikaciju kada je vidljiva i
+                nedvosmislena. Motive i pojave degradacije koji traže stručno
+                tumačenje treba prepustiti korisniku iz grupe Stručnjaci.
+                Nečitljiv natpis ne treba dopunjavati pretpostavljenim tekstom.
+            </p>
+        </section>
+    </div>
+</article>
+{% endblock %}

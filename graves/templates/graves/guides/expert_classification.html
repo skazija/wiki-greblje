@@ -1,0 +1,59 @@
+{% extends "graves/guides/base.html" %}
+
+{% block title %}Stručna klasifikacija spomenika{% endblock %}
+
+{% block guide_content %}
+<article class="guide-article">
+    <nav class="guide-breadcrumb" aria-label="Putanja">
+        <a href="{% url 'graves:guide_center' %}">Centar za uputstva</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span>Stručna klasifikacija</span>
+    </nav>
+
+    <header class="guide-article__header">
+        <span class="wg-page-kicker">Za stručnjake</span>
+        <h1>Stručna klasifikacija spomenika</h1>
+        <p>
+            Klasifikaciju zasnivajte na vidljivim morfološkim obilježjima,
+            natpisu, materijalu, tehnici izrade i dokumentovanom kontekstu.
+            Polje ostavite prazno kada dokazi nisu dovoljni.
+        </p>
+    </header>
+
+    <div class="guide-article__content guide-article__content--single">
+        <section>
+            <h2>Polja stručne klasifikacije</h2>
+            <dl class="guide-definitions">
+                <dt>Makro-tip i tradicija</dt>
+                <dd>Najšira morfološka i kulturna pripadnost spomenika.</dd>
+                <dt>Tip spomenika</dt>
+                <dd>Uža forma potvrđena cjelinom spomenika, ne samo jednim detaljem.</dd>
+                <dt>Motivi i ornamenti</dt>
+                <dd>Vidljivi ukrasni elementi opisani bez automatskog zaključivanja o identitetu osobe.</dd>
+                <dt>Stanje i degradacija</dt>
+                <dd>Odvojite ukupno stanje od konkretnih pojava kao što su pukotine, erozija ili biološki rast.</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Bilježenje nesigurnosti</h2>
+            <p>
+                Ornament, turban ili oblik stupa mogu podržati tipološku
+                procjenu, ali sami po sebi ne potvrđuju ime, zanimanje, rang
+                ili tačnu dataciju pokojnika. U bilješkama navedite vidljive
+                pokazatelje, alternativna tumačenja i izvor ako postoji.
+            </p>
+        </section>
+
+        <section>
+            <h2>Fotografski minimum</h2>
+            <p>
+                Prije klasifikacije provjerite fotografiju cijelog spomenika,
+                profil, kapu ili završetak, prijelazne elemente, ornament,
+                natpis i stanje baze. Ako ključni dio nedostaje, klasifikaciju
+                odgodite do dopune dokumentacije.
+            </p>
+        </section>
+    </div>
+</article>
+{% endblock %}

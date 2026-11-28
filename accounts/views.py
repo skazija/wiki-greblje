@@ -10,6 +10,8 @@ from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 
+from .notifications import notify_admins_about_new_registration
+
 
 class RegisterForm(UserCreationForm):
     username = forms.CharField(
@@ -40,6 +42,11 @@ def register(request):
 
         if form.is_valid():
             user = form.save()
+
+            notify_admins_about_new_registration(
+                user=user,
+                request=request,
+            )
 
             login(request, user)
 
