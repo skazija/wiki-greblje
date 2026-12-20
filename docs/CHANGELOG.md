@@ -63,7 +63,7 @@
 - Odabran je Google SMTP; desktop `.env` je lokalno podešen i potvrđen stvarnim prijemom kontrolne poruke. App Password nije upisan u Git niti razgovor.
 - Dodan je zaštićeni Centar za uputstva s vodičima za unos groba i fotografisanje te odvojenim sadržajem za grupe `Urednici` i `Stručnjaci`.
 - Direktni URL-ovi provjeravaju prijavu i članstvo u grupi; staff ili superuser status ne daje automatski stručni pristup.
-- Lokalno prolazi kompletan paket od 43 testa. Produkcijsko slanje ostaje za potvrdu nakon unosa Google App Passworda i deploymenta.
+- Lokalno prolazi kompletan paket od 43 testa. Dana 20. decembra 2026. produkcijski Google SMTP potvrđen je kontrolnom porukom sa Della i stvarnim prijemom administratorske obavijesti nakon probne registracije.
 
 ### 28. novembar 2026. — vizuelna provjera i plan fotografija za uputstva
 

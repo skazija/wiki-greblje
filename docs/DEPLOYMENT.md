@@ -43,6 +43,17 @@ Po potrebi se može postaviti i `EMAIL_BACKEND`; zadana vrijednost koristi Djang
 
 Za odabrani Google SMTP koriste se `smtp.gmail.com`, port `587`, `EMAIL_USE_TLS=True` i `EMAIL_USE_SSL=False`. `EMAIL_HOST_USER`, `DEFAULT_FROM_EMAIL`, `SERVER_EMAIL` i administratorska adresa postavljaju se na odabrani Gmail račun. `EMAIL_HOST_PASSWORD` mora biti zaseban Google App Password, ne obična lozinka računa. Google račun mora imati uključenu potvrdu u dva koraka da bi se App Password mogao kreirati. Preporučeni `EMAIL_TIMEOUT=10` ograničava čekanje registracijskog zahtjeva ako SMTP nije dostupan.
 
+## Deployment 20. decembra 2026.
+
+- DELL je fast-forward postupkom prešao sa `181956c` na `afa8a6c`; lokalni produkcijski `config/settings.py` sačuvan je ciljanim stashom i vraćen bez konflikta.
+- Prije promjene napravljen je novi PostgreSQL custom-format backup, kopije produkcijskog `.env` i `settings.py`, a arhiva baze potvrđena je pomoću `pg_restore --list` i SHA-256 sažetka.
+- Django `check` je prošao, a `migrate --plan` nije pokazao migracijske operacije, pa migracije nisu pokretane.
+- Produkcijski `.env` dopunjen je samo potrebnim Gmail SMTP postavkama; stvarne adrese i App Password nisu uneseni u Git ili izvještaje.
+- Kontrolna poruka poslana direktno iz Dell Django okruženja stvarno je primljena prije restarta servisa.
+- `collectstatic` je kopirao jednu novu statičku datoteku, servis `wiki-greblje.service` je restartovan i ostao aktivan, lokalni HTTP je vratio očekivano HTTPS preusmjerenje, a javni HTTPS status `200`.
+- Nakon aktivacije kontrolisana registracija novog korisnika uspješno je proizvela i dostavila administratorsku obavijest. Time je potvrđen cijeli produkcijski tok registracije i e-pošte.
+- Stari stash-evi, poznati lokalni `settings.py` diff i nepoznati SQLite backup nisu brisani.
+
 ## Važna iskustva iz oktobra 2026.
 - `pg_dump` za cijelu bazu pod korisnikom `wiki_user` prijavio je `permission denied for schema tiger`; nastao je **nepotpun dump** koji se ne smije tretirati kao backup.
 - Ponovljeni `pg_dump -Fc -n public` uspješno je kreirao arhivu i `pg_restore -l` prikazao aplikacijske tabele. **Ograničenje:** to je backup sheme `public`, ne kompletne baze niti provjeren test povrata. Prije ozbiljnih promjena poželjno je osigurati i provjeriti cjelovit postupak oporavka.

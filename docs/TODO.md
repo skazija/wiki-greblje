@@ -15,6 +15,7 @@ Ažurirano: 15.11.2026.
 - [x] Odvojena lokalna PostgreSQL/PostGIS testna baza i 31 prolazni regresijski test.
 - [x] Lokalna obavijest administratoru o novoj registraciji, uz četiri regresijska testa i ukupno 36 prolaznih testova.
 - [x] Zaštićeni Centar za uputstva s općim, uredničkim i stručnim pristupom prema grupama korisnika.
+- [x] Commit `afa8a6c` prenesen na DELL uz potvrđen backup, bez migracijskih operacija, te aktivan servis i javni HTTPS odgovor.
 
 ## Provjeriti sljedeće
 - [ ] Produkcijski test cijelog toka: prijedlog groblja → fotografija → odobravanje → prijedlog mezara.
@@ -24,7 +25,7 @@ Ažurirano: 15.11.2026.
 - [ ] Testirati povrat PostgreSQL/PostGIS backupa u izdvojenu bazu.
 - [ ] Nastaviti rad na OCR preciznosti i pregledati WGDS komponente koje su još u razvoju.
 - [x] Kreirati Google App Password, unijeti ga direktno u desktop `.env` i potvrditi stvarni prijem kontrolne Django SMTP poruke.
-- [ ] Unijeti Gmail SMTP postavke i App Password direktno u produkcijski `.env`, zatim kontrolisanom probnom registracijom potvrditi stvarni prijem administratorske obavijesti.
+- [x] Unijeti Gmail SMTP postavke i App Password direktno u produkcijski `.env`, potvrditi kontrolnu poruku sa Della i stvarni prijem administratorske obavijesti nakon probne registracije.
 - [ ] Dopuniti vodiče originalnim fotografijama i snimcima ekrana prema [planu fotografija](PLAN_FOTOGRAFIJA_ZA_UPUTSTVA.md).
 
 ## Backlog (nije potvrđeno kao implementirano)
